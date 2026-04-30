@@ -1,52 +1,49 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<?xml version="1.0" encoding="UTF-8"?><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>in.ashiot</groupId>
+  <artifactId>jberet-apps-parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>jberet-apps-parent</name>
+  <description>Contains interesting JBeret batch applications</description>
+  <properties>
+    <!-- Java Version Requirements -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <jdk.min.version>17</jdk.min.version>
+    <insecure.repositories>WARN</insecure.repositories>
+    <!-- JBeret -->
+    <jberet-se-bom.version>3.0.0.Final</jberet-se-bom.version>
+    <!-- Server -->
+    <version.server>39.0.1.Final</version.server>
+    <!-- Testing -->
+    <junit-jupiter.version>6.0.3</junit-jupiter.version>
+    <version.org.jboss.logmanager>3.2.2.Final</version.org.jboss.logmanager>
+  </properties>
 
-    <groupId>in.ashiot</groupId>
-    <artifactId>jberet-apps-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
+  <repositories>
+    <repository>
+      <id>jboss-public-repository-group</id>
+      <name>JBoss Public Repository Group</name>
+      <url>https://repository.jboss.org/nexus/content/groups/public/</url>
+    </repository>
+  </repositories>
 
-    <name>jberet-apps-parent</name>
-    <description>Contains interesting JBeret batch applications</description>
-
-    <properties>
-        <!-- Java Version Requirements -->
-        <maven.compiler.release>21</maven.compiler.release>
-        <jdk.min.version>17</jdk.min.version>
-        <insecure.repositories>WARN</insecure.repositories>
-
-        <!-- JBeret -->
-        <jberet-se-bom.version>3.0.0.Final</jberet-se-bom.version>
-
-        <!-- Testing -->
-        <junit-jupiter.version>6.0.3</junit-jupiter.version>
-        <version.org.jboss.logmanager>3.2.2.Final</version.org.jboss.logmanager>
-    </properties>
-
-    <repositories>
-        <repository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public/</url>
-        </repository>
-    </repositories>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.jberet</groupId>
-                <artifactId>jberet-se-bom</artifactId>
-                <version>${jberet-se-bom.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
-
-    <modules>
-        <!--List modules here-->
-    </modules>
-
+  <profiles>
+    <profile>
+        <!-- All the modules that require nothing but JBoss Enterprise
+                Application Platform or JBoss EAP -->
+        <id>default</id>
+        <activation>
+            <activeByDefault>true</activeByDefault>
+            <property>
+                <name>default</name>
+                <value>!disabled</value>
+            </property>
+        </activation>
+        <modules>
+            <!-- All the modules that require nothing but WildFly -->
+          <module>restart-job-specific-step</module>
+        </modules>
+    </profile>
+  </profiles>
 </project>
